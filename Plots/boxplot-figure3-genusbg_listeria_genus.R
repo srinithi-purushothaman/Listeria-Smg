@@ -1,4 +1,4 @@
-setwd("/Users/srinithipurushothaman/Desktop/02092026/030926/Figure3/adaptive-LM/")
+setwd("/Usr/path/to/input/files")
 
 library(dplyr)
 library(ggplot2)
@@ -75,22 +75,6 @@ genus_bg=ggplot(df_normal)+
   scale_y_log10() +
   labs(x = "swabbing material", y = "Background genus (Mbases) log10", fill = "")
 
-genus_bg <- ggplot(df_normal, aes(x = Swab.Type, y = total_mapped_bases/1000000)) +
-  geom_boxplot(outlier.shape = NA, fill = NA, colour = "black") +
-  geom_jitter(aes(colour = genus),
-              position = position_jitter(width = 0.15, height = 0, seed = 1),
-              size = 3, alpha = 0.9) +
-  scale_colour_manual(values = genus_colors, breaks = names(genus_colors), name = "Genus") +
-  theme_classic() +
-  theme(text = element_text(family = "Helvetica", colour = "black", size = 12),
-        axis.text.x = element_text(family = "Helvetica", colour = "black", size = 12),
-        axis.text.y = element_text(family = "Helvetica", colour = "black", size = 12),
-        axis.title.y = element_text(margin = margin(r = 12)),
-        axis.title.y.left = element_text(family = "Helvetica", colour = "black", size = 12),
-        panel.grid = element_blank(),
-        legend.text = element_text(face = "italic", family = "Helvetica", colour = "black", size = 12)) +
-  scale_y_log10() +
-  labs(x = "swabbing material", y = "Background genus (Mbases) log10", fill = "")
 
 
 listeria_genus=ggplot(lis_genus)+
@@ -129,9 +113,8 @@ listeria_rel_bases
 sum(lis_genus$relative_abundance_bases <= 0, na.rm = TRUE)
 
 
-fig=listeria_genus/bg_reads+plot_annotation(tag_levels = "A")
-fig2=listeria_rel_bases/bg_rel_reads
+fig2=listeria_rel_bases/bg_rel_reads+plot_annotation(tag_levels = "A")
 
 fig2
 
-ggsave("Figure3ab-140926-relative.pdf", width = 10, height = 8, units = "in")
+ggsave("Figure3ab-relative.pdf", width = 10, height = 8, units = "in")
