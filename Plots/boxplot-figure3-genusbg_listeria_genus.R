@@ -26,20 +26,6 @@ genus_colors <- c(
 )
 
 
-bg_reads=ggplot(df_normal)+
-  aes(x=Swab.Type,y=total_mapped_bases/1000000,fill=genus)+
-  geom_boxplot(outlier.shape = NA)+
-  geom_point(position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.75),
-             color = "black", size = 1.2, show.legend = FALSE)+
-  scale_fill_manual(values=genus_colors)+
-  theme_classic()+
-  theme(text = element_text(family = "Helvetica",colour = "black",size = 12))+
-  theme(axis.text.x = element_text(family = "Helvetica",colour = "black",size = 12))+
-  theme(axis.text.y = element_text(family = "Helvetica",colour = "black",size = 12))+
-  theme(axis.title.y = element_text(margin = margin(r = 12)))+
-  theme(legend.text = element_text(face = "italic",family = "Helvetica",colour = "black",size = 12))+
-  labs(x="",y="Background genus (Mbases)",fill="Genus")
-
 
 bg_rel_reads=ggplot(df_normal)+
   aes(x=Swab.Type,y=relative_abundance_reads,fill=genus)+
@@ -56,42 +42,6 @@ bg_rel_reads=ggplot(df_normal)+
   labs(x="",y="Relative abundace (% reads)",fill="Genus")
 
 bg_rel_reads
-
-
-genus_bg=ggplot(df_normal)+
-  aes(x=Swab.Type,y=total_mapped_bases/1000000)+
-  geom_jitter(aes(colour = genus),
-              position = position_jitter(width = 0.15, height = 0, seed = 1),
-              size = 3, alpha = 0.9)+
-  scale_colour_manual(values = genus_colors, breaks = names(genus_colors), name = "Genus")+
-  theme_classic() +
-  theme(text = element_text(family = "Helvetica", colour = "black", size = 12),
-        axis.text.x = element_text(family = "Helvetica", colour = "black", size = 12),
-        axis.text.y = element_text(family = "Helvetica", colour = "black", size = 12),
-        axis.title.y = element_text(margin = margin(r = 12)),
-        axis.title.y.left = element_text(family = "Helvetica", colour = "black", size = 12),
-        panel.grid = element_blank(),
-        legend.text = element_text(face = "italic", family = "Helvetica", colour = "black", size = 12)) +
-  scale_y_log10() +
-  labs(x = "swabbing material", y = "Background genus (Mbases) log10", fill = "")
-
-
-
-listeria_genus=ggplot(lis_genus)+
-  aes(x=Swab.Type,y=total_mapped_bases/1000000,fill = mode)+
-  geom_boxplot(outlier.shape = NA)+
-  scale_fill_manual(values=c("#8E2043","#F0C8D6"), labels=c("n","a"))+
-  #scale_fill_manual(values=c("purple","#B4A2E2"), labels=c("n","a"))+
-  geom_jitter(position = position_jitterdodge(jitter.width = 0.2), show.legend = FALSE)+
-  theme_classic()+
-  theme(text = element_text(family = "Helvetica",colour = "black",size = 12),
-        axis.text.x = element_text(family = "Helvetica",colour = "black",size = 12),
-        axis.text.y = element_text(family = "Helvetica",colour = "black",size = 12),
-        axis.title.y = element_text(margin = margin(r = 12)),
-        axis.title.y.left = element_text(family = "Helvetica",colour = "black",size = 12),
-        panel.grid = element_blank())+
-  scale_y_log10()+
-  labs(x="",y="Listeria (Mbases) log10",fill="")
 
 listeria_rel_bases=ggplot(lis_genus)+
   aes(x=Swab.Type,y=relative_abundance_bases,fill = mode)+
