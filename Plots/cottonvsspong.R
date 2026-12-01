@@ -9,8 +9,6 @@ options(scipen=9999)
 dat_bg=read.csv("Cotton-140926.txt",sep = "\t",header = T)
 dat_bg$Treatment=factor(dat_bg$Treatment,levels = c("L6","L4","L2"))
 
-
-
 lis_species= read.csv("Listeria/Listeria-species.txt",sep = "\t",header = T)
 lis_species$Treatment=factor(lis_species$Treatment,levels = c("L6","L4","L2"))
                                                            
@@ -31,7 +29,7 @@ st_colors <- c(
   "Listeria monocytogenes" = "purple",
   "ST1"                    = "#22AFFB",  # dark blue
   "ST35"                   = "powderblue",  # medium-dark blue
-  "ST70"                   = "black",  # medium-light blue (was too close to ST35's old color)
+  "ST70"                   = "black",  # medium-light blue 
   "ST121"                  = "#3A53F0")  # light blue
   
 spe_colors <- c(  
