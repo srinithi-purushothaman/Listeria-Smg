@@ -9,7 +9,7 @@
 #SBATCH --time=24:00:00
 
 
-INPUT_DIR="path/to/basecalled/rawfastq/files"
+INPUT_DIR="/path/to/basecalled/rawfastq/files"
 FILE_PATTERN="*.fastq"
 
 if [[ -z $SLURM_ARRAY_TASK_ID ]]; then
