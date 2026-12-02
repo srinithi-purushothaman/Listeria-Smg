@@ -1,4 +1,4 @@
-setwd("/Users/srinithipurushothaman/Desktop/02092026/030926/Cotton_140926/")
+setwd("/Users/path/to/input/data")
 
 library(dplyr)
 library(ggplot2)
